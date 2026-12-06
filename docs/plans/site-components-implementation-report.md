@@ -5,6 +5,7 @@ Implemented 2026-12-06.
 ## Decisions
 
 - Used `https://www.cdj-builders.dev/schedula` as the production origin and `/schedula/index.html` as the canonical homepage, matching the supplied URL and existing Vercel redirects.
+- Added `www.cdj-builders.dev` to the no-third-party checker's host allowlist because it is the site's own production domain, not a third-party service.
 - Added homepage Open Graph and Twitter metadata. Their preview image uses the root `Schedula.png` at `/schedula/Schedula.png`.
 - Kept the existing homepage and application page titles/descriptions. Marked application routes `noindex, nofollow` and listed only the public landing page in the sitemap.
 - Kept `/admin/` out of crawler access. The custom 404 page also declares `noindex`.
@@ -17,6 +18,7 @@ Implemented 2026-12-06.
 
 - `index.html`, all files in `pages/`, `scripts/build-public.js`
 - `backend/routes/auth.js`
+- `scripts/allowed-hosts.txt`
 - `robots.txt`, `sitemap.xml`, `404.html`
 
 ## Limitations
