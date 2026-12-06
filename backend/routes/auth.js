@@ -8,6 +8,22 @@ const { LOCAL_DEV_MODE } = require('../config/env');
 const { authenticateUnattestedToken } = require('../middleware/auth');
 const { pool } = require('../config/database');
 const auditService = require('../services/auditService');
+const rateLimit = require('express-rate-limit');
+
+const authAbuseLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many attempts. Please try again later.' }
+});
+const pinResendLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 3,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many PIN requests. Please try again later.' }
+});
 
 router.get('/runtime-config', (req, res) => {
   res.set('Cache-Control', 'no-store');
@@ -19,7 +35,7 @@ router.get('/runtime-config', (req, res) => {
  * Auth: Public; submitted tokens are required for refresh and logout.
  * Body: JSON request fields are validated by the handler.
  */
-router.post('/signup', asyncHandler(async (req, res) => {
+router.post('/signup', authAbuseLimiter, asyncHandler(async (req, res) => {
   const { email, password, ageConfirmed, termsAccepted } = req.body;
   const normalizedEmail = normalizeEmail(email);
   if (!isPlausibleEmail(normalizedEmail) || !isNonEmptyString(password) || ageConfirmed !== true || termsAccepted !== true) {
@@ -52,7 +68,7 @@ router.post('/confirm-attestation', authenticateUnattestedToken, asyncHandler(as
   res.json({ confirmed: true });
 }));
 
-router.post('/resend-signup-pin', asyncHandler(async (req, res) => {
+router.post('/resend-signup-pin', pinResendLimiter, asyncHandler(async (req, res) => {
   const normalizedEmail = normalizeEmail(req.body.email);
   if (!isPlausibleEmail(normalizedEmail)) return res.status(400).json({ error: 'A valid email is required.' });
   try {
@@ -69,7 +85,7 @@ router.post('/resend-signup-pin', asyncHandler(async (req, res) => {
  * Auth: Public; submitted tokens are required for refresh and logout.
  * Body: JSON request fields are validated by the handler.
  */
-router.post('/verify-signup', asyncHandler(async (req, res) => {
+router.post('/verify-signup', authAbuseLimiter, asyncHandler(async (req, res) => {
   const { email, pin } = req.body;
   const normalizedEmail = normalizeEmail(email);
   if (!isPlausibleEmail(normalizedEmail) || !/^\d{6}$/.test(String(pin || ''))) {
@@ -90,7 +106,7 @@ router.post('/verify-signup', asyncHandler(async (req, res) => {
  * Auth: Public; submitted tokens are required for refresh and logout.
  * Body: JSON request fields are validated by the handler.
  */
-router.post('/login', asyncHandler(async (req, res) => {
+router.post('/login', authAbuseLimiter, asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   const normalizedEmail = normalizeEmail(email);
   if (!isPlausibleEmail(normalizedEmail) || !isNonEmptyString(password)) {
@@ -143,7 +159,7 @@ router.post('/logout', asyncHandler(async (req, res) => {
  * Auth: Public; submitted tokens are required for refresh and logout.
  * Body: JSON request fields are validated by the handler.
  */
-router.post('/forgot-password', asyncHandler(async (req, res) => {
+router.post('/forgot-password', pinResendLimiter, asyncHandler(async (req, res) => {
   const { email } = req.body;
   const normalizedEmail = normalizeEmail(email);
   if (!isPlausibleEmail(normalizedEmail)) {
@@ -161,7 +177,7 @@ router.post('/forgot-password', asyncHandler(async (req, res) => {
   }
 }));
 
-router.post('/resend-reset-pin', asyncHandler(async (req, res) => {
+router.post('/resend-reset-pin', pinResendLimiter, asyncHandler(async (req, res) => {
   const normalizedEmail = normalizeEmail(req.body.email);
   if (!isPlausibleEmail(normalizedEmail)) return res.status(400).json({ error: 'Email is required' });
   try {
@@ -177,7 +193,7 @@ router.post('/resend-reset-pin', asyncHandler(async (req, res) => {
  * Auth: Public; submitted tokens are required for refresh and logout.
  * Body: JSON request fields are validated by the handler.
  */
-router.post('/reset-password', asyncHandler(async (req, res) => {
+router.post('/reset-password', authAbuseLimiter, asyncHandler(async (req, res) => {
   const { token, pin, email, password } = req.body;
   const resetPin = pin || token;
   const normalizedEmail = normalizeEmail(email);
