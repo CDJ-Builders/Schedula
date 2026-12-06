@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const output = path.join(root, 'dist');
-const files = ['index.html', 'favicon.png', 'assets', 'frontend', 'pages', 'admin'];
+const files = ['index.html', 'favicon.png', 'Schedula.png', 'robots.txt', 'sitemap.xml', '404.html', 'assets', 'frontend', 'pages', 'admin'];
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 for (const item of files) {
