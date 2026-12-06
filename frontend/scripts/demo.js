@@ -29,6 +29,7 @@
   const resetBtn = document.getElementById('demo-reset-btn');
 
   const modalBackdrop = document.getElementById('demo-modal-backdrop');
+  document.body.appendChild(modalBackdrop);
   const formEl = document.getElementById('demo-form');
   const titleInput = document.getElementById('demo-input-title');
   const daySelect = document.getElementById('demo-input-day');
@@ -272,14 +273,14 @@
         lane.appendChild(slot);
       }
 
-      blocks
-        .filter((b) => b.day === dayIdx)
-        .forEach((b) => {
+      const dayBlocks = blocks.filter((b) => b.day === dayIdx);
+      dayBlocks.forEach((b) => {
           const isConflict = conflictIds.has(b.id);
           const el = document.createElement('div');
           el.tabIndex = 0;
           el.setAttribute('role', 'button');
-          el.className = 'demo-block' + (isConflict ? ' demo-block--conflict' : '');
+          el.className = 'demo-block demo-block--' + b.type + (b.end - b.start <= 60 ? ' demo-block--compact' : '') + (isConflict ? ' demo-block--conflict' : '');
+          el.dataset.blockId = b.id;
           el.style.top = 'calc(var(--demo-row) * ' + ((b.start - GRID_START) / 60) + ' + 2px)';
           el.style.height = 'calc(var(--demo-row) * ' + ((b.end - b.start) / 60) + ' - 4px)';
 
@@ -312,6 +313,36 @@
 
       col.appendChild(lane);
       gridEl.appendChild(col);
+    });
+
+  }
+
+  function resetBlocks() {
+    const previousPositions = new Map(
+      Array.from(gridEl.querySelectorAll('.demo-block'), (el) => [el.dataset.blockId, el.getBoundingClientRect()])
+    );
+    blocks = cloneSample();
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    showNotice('');
+    render();
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gridEl.querySelectorAll('.demo-block').forEach((el) => {
+      const previous = previousPositions.get(el.dataset.blockId);
+      if (!previous) return;
+      const current = el.getBoundingClientRect();
+      const x = previous.left - current.left;
+      const y = previous.top - current.top;
+      if (x || y) {
+        el.animate(
+          [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'translate(0, 0)' }],
+          { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }
+        );
+      }
     });
   }
 
@@ -415,16 +446,7 @@
   });
 
   addBtn.addEventListener('click', () => openAddModal(activeDay, 540, addBtn));
-  resetBtn.addEventListener('click', () => {
-    blocks = cloneSample();
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    showNotice('');
-    render();
-  });
+  resetBtn.addEventListener('click', resetBlocks);
 
   populateSelects();
   render();
