@@ -1,10 +1,9 @@
-import numpy as np
-import pandas as pd
 import re
+from pandas import DataFrame, isna
 
 def parse_target_time(val):
-    if pd.isna(val):
-        return np.nan
+    if isna(val):
+        return float("nan")
     if isinstance(val, (int, float)):
         if val < 1.0:
             hours = val * 24
@@ -22,7 +21,7 @@ def parse_target_time(val):
     val_str = val_str.replace(':', '')
     digits = re.sub(r'\D', '', val_str)
     if not digits:
-        return np.nan
+        return float("nan")
     if len(digits) <= 2:
         hr = int(digits)
         mn = 0
@@ -31,7 +30,7 @@ def parse_target_time(val):
         mn = int(digits[-2:])
     return hr + mn / 60.0
 
-def build_candidates(response: dict, meeting: dict) -> pd.DataFrame:
+def build_candidates(response: dict, meeting: dict) -> DataFrame:
     days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat']
     L = int(meeting['meeting_length_min']) // 60
 
@@ -50,9 +49,9 @@ def build_candidates(response: dict, meeting: dict) -> pd.DataFrame:
                     'start_hour': s,
                     'end_hour': s + L
                 })
-    return pd.DataFrame(query_candidates)
+    return DataFrame(query_candidates)
 
-def build_features(candidates: pd.DataFrame, response: dict, meeting: dict) -> pd.DataFrame:
+def build_features(candidates: DataFrame, response: dict, meeting: dict) -> DataFrame:
     days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat']
     L = int(meeting['meeting_length_min']) // 60
     features = []
@@ -213,4 +212,4 @@ def build_features(candidates: pd.DataFrame, response: dict, meeting: dict) -> p
             'extra_trip_cost': extra_trip_cost,
             'online_next_to_class': online_next_to_class
         })
-    return pd.DataFrame(features)
+    return DataFrame(features)

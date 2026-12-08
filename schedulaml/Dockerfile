@@ -14,10 +14,15 @@ RUN apt-get update \
 
 WORKDIR /srv
 
+# Create an isolated virtual environment for runtime serving dependencies.
+ENV VIRTUAL_ENV=/opt/venv
+RUN python -m venv ${VIRTUAL_ENV}
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
+
 # Runtime dependencies only: pytest and httpx are test tools.
 COPY requirements.txt .
 RUN grep -vE '^(pytest|httpx)==' requirements.txt > requirements.runtime.txt \
-    && pip install -r requirements.runtime.txt
+    && pip install --no-cache-dir -r requirements.runtime.txt
 
 COPY app app
 COPY artifacts artifacts

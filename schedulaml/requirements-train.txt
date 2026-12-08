@@ -1,0 +1,8 @@
+# Training and notebook-only dependencies (not required in the inference service)
+pandas==2.2.3
+openpyxl==3.1.5
+matplotlib==3.10.1
+seaborn==0.13.2
+shap==0.47.1
+pytest==8.3.5
+httpx==0.28.1

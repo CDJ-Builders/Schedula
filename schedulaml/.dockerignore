@@ -1,5 +1,6 @@
 .venv
 .venv313
+.venv315
 .uv-cache
 **/__pycache__
 .pytest_cache
