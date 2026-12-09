@@ -12,8 +12,7 @@ export const CourseBlockSchema = z
     instructor: z.string().nullable().optional(),
     description: z.string().nullable().optional(),
     notes: z.string().nullable().optional(),
-  })
-  .passthrough();
+  });
 
 export type CourseBlock = z.infer<typeof CourseBlockSchema>;
 

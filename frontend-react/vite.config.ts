@@ -75,6 +75,9 @@ export default defineConfig({
           if (id.includes('node_modules/@tanstack/react-query')) {
             return 'query';
           }
+          if (id.includes('node_modules/wink-eng-lite-web-model')) {
+            return 'wink-model';
+          }
           return undefined;
         },
       },

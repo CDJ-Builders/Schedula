@@ -12,6 +12,7 @@ export const TeamSchema = z
 export type Team = z.infer<typeof TeamSchema>;
 
 export const TeamsListSchema = z.array(TeamSchema);
+export const VoidSchema = z.undefined();
 
 export const ProposalSchema = z
   .object({
