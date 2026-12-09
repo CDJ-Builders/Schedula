@@ -156,7 +156,6 @@ body.has-site-footer > .teams-settings-page { width:100%; }
 .settings-member-icon.member { width:17px; height:17px; filter:brightness(0) saturate(100%) invert(17%) sepia(28%) saturate(2070%) hue-rotate(238deg) brightness(87%) contrast(92%); }
 .settings-creator-crown { width:20px; height:20px; flex:none; display:grid; place-items:center; border-radius:6px; background:#efe2f7; color:#62298a; }
 .settings-creator-crown svg { width:14px; height:14px; fill:#62298a; stroke:#2a1245; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
-.settings-person-actions { flex:none; display:flex; align-items:center; gap:7px; }
 .settings-role-button { min-height:36px; padding:0 11px; display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:12px; white-space:nowrap; }
 .settings-role-button.remove { color:#fff !important; -webkit-text-fill-color:#fff !important; background:linear-gradient(180deg,#d95757 0%,#c83e48 48%,#b52f3d 100%) !important; border:1px solid #9e2937; text-shadow:0 -1px 0 rgba(0,0,0,.25); box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(70,10,25,.2),0 3px 0 #8e2432,0 5px 8px rgba(125,18,35,.18); }
 .settings-role-button.remove:hover { background:linear-gradient(180deg,#e36b68 0%,#d34a51 48%,#bd3743 100%) !important; border-color:#84202d; }
@@ -179,7 +178,6 @@ body.has-site-footer > .teams-settings-page { width:100%; }
   .settings-preferences-button { padding:0 10px; }
   .settings-people-list li { flex-wrap:wrap; gap:8px; }
   .settings-person-label { flex:1 1 100%; font-size:clamp(13px,3.8vw,15px); }
-  .settings-person-actions { width:100%; gap:8px; }
   .settings-role-button { min-width:0; min-height:40px; flex:1 1 0; padding:0 8px; font-size:clamp(11px,3.2vw,13px); }
 }
 @media (prefers-reduced-motion:reduce) { .teams-settings-page * { animation:none!important; transition:none!important; } }

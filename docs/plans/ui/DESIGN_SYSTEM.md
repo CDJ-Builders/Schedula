@@ -468,36 +468,25 @@ No candidate is marked immediately Safe to delete from static inspection alone.
 - Time picker wheel hides scrollbars by design; keep visible focus and non-pointer selection. Plotter swatches have accessible labels and `aria-pressed`; maintain that state when changing paint.
 - Motion is reduced in shared `theme.css`, `background.css`, `responsive-chrome.css`, profile/team dialogs and admin, but the coverage is distributed and inconsistent. `theme-transitioning` runs 180ms; page entrance animations range roughly 160–500ms.
 
-## 10. Proposed consolidation (no code changes in this step)
+## 10. Consolidated CSS Structure (Implemented)
 
-Target structure:
+Implemented split structure:
 
 ```text
 frontend/css/
   tokens.css                 # color, type, spacing, radius, shadow, z, motion; Light/Dark values
-  base.css                   # reset, body, shell, focus-visible, typography defaults
+  base.css                   # @font-face, reset, body, shell, focus-visible, utilities, reduced-motion
   components/
-    buttons.css
-    forms.css
-    surfaces.css
-    dialogs.css
-    feedback.css
-    navigation.css
-    data-display.css         # tables, badges, empty states, skeletons, scroll regions
-    custom-dropdown.css
-    time-picker.css
+    buttons.css              # .key*, .btn-primary (alias), .btn-danger, .btn-remove
+    forms.css                # .field, label, input, select, textarea, error/disabled states
+    surfaces.css             # .card, .well, .lane, .tip-box
+    dialogs.css              # .custom-modal*, .footer-info-modal, .footer-review-modal, .schedule-excel-*
+    feedback.css             # .schedule-skeleton, .status-chip
+    navigation.css           # .top, .brand, .mark, .tools, .nav, .acct
+    custom-dropdown.css      # .custom-dropdown-*
+    time-picker.css          # .time-picker-*
   themes/
-    dark.css                 # token overrides first; small component exceptions only
-  pages/
-    landing.css
-    auth.css
-    dashboard.css
-    builder.css
-    plotter.css
-    profile.css
-    teams.css
-    teams-settings.css
-    admin.css
+    dark.css                 # Dark theme component overrides
 ```
 
 Recommended order on public pages: `tokens.css` → `base.css` → `background.css` → shared component files → one page stylesheet → `themes/dark.css` → `responsive-chrome.css`. Keep time picker/dropdown component styles before Dark theme. Move the admin token import to `tokens.css`; admin remains Light until an explicit admin Dark mode is designed. Auth pages should stop loading `main.css` once its surviving unique rules are moved to `auth.css`; remove duplicate root palettes only after verifying screenshots.

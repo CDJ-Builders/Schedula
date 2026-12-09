@@ -1,0 +1,347 @@
+/* ═══════════════════════════════════════════════════════════════
+   components/time-picker.css — Custom Time Picker Popover
+   ═══════════════════════════════════════════════════════════════ */
+
+.time-picker {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-picker-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.time-picker-trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: inset 0 2px 4px rgba(42, 18, 69, 0.14);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+}
+
+.time-picker-trigger:hover,
+.time-picker-trigger.is-open {
+  border-color: var(--accent);
+  box-shadow: inset 0 2px 4px rgba(42, 18, 69, 0.08), 0 0 0 3px rgba(98, 41, 138, 0.15);
+}
+
+.time-picker-trigger:focus-visible {
+  border-color: var(--accent);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.time-picker-value {
+  font-weight: 700;
+}
+
+.time-picker-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.time-picker-trigger.is-open .time-picker-chevron {
+  transform: rotate(180deg);
+}
+
+.time-picker-popover {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  top: calc(100% + 8px);
+  left: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  width: min(360px, calc(100vw - 32px));
+  min-width: min(260px, calc(100vw - 32px));
+  max-width: calc(100vw - 24px);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  box-shadow: 0 12px 30px var(--shadow-tint);
+}
+
+.time-picker-popover--floating {
+  position: fixed;
+  z-index: calc(var(--z-modal) + 10);
+  inset: auto;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.time-picker-popover[hidden] {
+  display: none;
+}
+
+.time-picker-heading {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.time-picker-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.time-picker-column {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.time-picker-step {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--key-highlight), 0 2px 0 rgba(42, 18, 69, 0.1);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.time-picker-step:hover,
+.time-picker-step:focus-visible {
+  border-color: var(--accent);
+  background: var(--key-face);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.time-picker-step:active {
+  transform: scale(0.94);
+}
+
+.time-picker-wheel-field {
+  position: relative;
+  width: 100%;
+}
+
+.time-picker-wheel-toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: inset 0 1px 3px rgba(42, 18, 69, 0.08);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.time-picker-wheel-toggle[hidden] { display: none; }
+
+.time-picker-wheel-toggle:hover,
+.time-picker-wheel-toggle:focus-visible,
+.time-picker-wheel-field.is-expanded .time-picker-wheel-toggle {
+  border-color: var(--accent);
+  background: var(--key-face);
+  outline: 2px solid var(--focus-ring);
+}
+
+.time-picker-wheel-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.time-picker-wheel-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.time-picker-wheel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 120px;
+  height: 160px;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px var(--shadow-tint), inset 0 1px 0 var(--key-highlight);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+.time-picker-wheel::-webkit-scrollbar { display: none; }
+.time-picker-wheel[hidden] { display: none; }
+.time-picker-wheel::before,
+.time-picker-wheel::after { display: block; height: 60px; content: ""; }
+
+.time-picker-wheel-option {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+
+.time-picker-wheel-option[aria-selected="true"] {
+  background: var(--key-face);
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.time-picker-wheel:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.time-picker-colon {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.time-picker-period {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.time-picker-period button {
+  min-height: var(--control-h-sm);
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.time-picker-period button[aria-checked="true"] {
+  border: 2px solid var(--accent);
+  background: var(--key-face);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--key-highlight);
+}
+
+.time-picker-period button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.time-picker-save {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 9px 14px;
+  border: 1px solid var(--key-primary-edge);
+  border-radius: var(--radius-control);
+  background: linear-gradient(180deg, var(--key-primary-top), var(--key-primary-bot));
+  color: var(--key-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--key-primary-edge);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.time-picker-save:hover,
+.time-picker-save:focus-visible {
+  filter: brightness(1.05);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.time-picker-save:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 0 var(--key-primary-edge);
+}
+
+@media (max-width: 600px) {
+  .time-picker-popover { width: min(400px, calc(100vw - 24px)); min-width: min(280px, calc(100vw - 24px)); padding: 14px; gap: 10px; }
+  .time-picker-controls { grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr) 52px; gap: 6px; }
+  .time-picker-period button { min-height: 40px; }
+}
+
+@media (max-width: 380px) {
+  .time-picker-popover { padding: 12px; }
+  .time-picker-controls { grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr) 48px; gap: 5px; }
+  .time-picker-period button { font-size: 11px; }
+}

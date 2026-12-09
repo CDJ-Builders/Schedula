@@ -1,4 +1,4 @@
-@import url("../frontend/css/theme.css?v=20261202-motion");
+/* Admin dashboard styles (Light-only; shared tokens & components loaded in admin/index.html). */
 
 .admin-page { background: var(--surface-white); color: var(--plum); font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; font-optical-sizing: auto; font-size: 16px; line-height: 1.5; }
 .admin-page :focus-visible { outline: 3px solid var(--purple-dark); outline-offset: 3px; }
@@ -45,8 +45,6 @@
 .admin-kpi-label { display: block; color: var(--purple); font-size: 13px; font-weight: 800; }
 .admin-kpi-value { display: block; margin-top: 8px; color: var(--plum); font-size: clamp(26px, 3vw, 36px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .admin-kpi-detail { display: block; margin-top: 7px; color: var(--purple); font-size: 12px; }
-.admin-chart-grid, .admin-lower-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 14px; margin-bottom: 14px; }
-.admin-lower-grid { grid-template-columns: 1fr 1fr; }
 .admin-insight-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 0 0 12px; color: var(--plum); font-size: 14px; font-weight: 700; }
 .admin-insight-viewport { overflow: hidden; margin-bottom: 14px; transition: height .18s ease; }
 .admin-insight-track { display: flex; align-items: flex-start; gap: 14px; transition: transform .22s ease; }
@@ -141,7 +139,7 @@
   .admin-sidebar { gap: 7px; padding: 10px; }
   .admin-nav-key { padding-inline: 8px; font-size: 12px; }
   .admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .admin-chart-grid, .admin-lower-grid, .admin-health-grid, .admin-breakdowns { grid-template-columns: 1fr; }
+  .admin-health-grid, .admin-breakdowns { grid-template-columns: 1fr; }
   .admin-page-heading { align-items: flex-start; flex-direction: column; }
   .admin-insight-pagination { justify-content: space-between; }
   .admin-filter-row { align-items: stretch; flex-direction: column; }
@@ -174,7 +172,6 @@
 }
 
 .admin-skeleton { pointer-events: none; }
-.admin-skeleton-kpis { display: contents; }
 .admin-kpi-skeleton .schedule-skeleton { gap: 9px; padding: 0; }
 .admin-kpi-skeleton .schedule-skeleton span { height: 13px; }
 .admin-kpi-skeleton .schedule-skeleton span:nth-child(2) { width: 62%; height: 30px; }
@@ -192,14 +189,6 @@
 .admin-skeleton-chart span:nth-child(4) { height: 88%; }
 .admin-skeleton-chart span:nth-child(5) { height: 62%; }
 .admin-skeleton-chart span:nth-child(6) { height: 45%; }
-.admin-skeleton-table { gap: 8px; padding: 2px 0; }
-.admin-skeleton-table span { height: 18px; border-radius: 6px; }
-.admin-skeleton-table span:nth-child(2) { width: 100%; }
-.admin-skeleton-table span:nth-child(3) { width: 100%; }
-.admin-skeleton-table span:nth-child(4) { width: 100%; }
-.admin-skeleton-table span:nth-child(5) { width: 100%; }
-.admin-skeleton-health { gap: 12px; padding: 0; }
-.admin-skeleton-health span { height: 190px; border-radius: var(--radius-admin-chip); }
 .admin-load-error { padding: 14px; color: var(--admin-danger-ink); font-size: 13px; }
 
 @keyframes drop {

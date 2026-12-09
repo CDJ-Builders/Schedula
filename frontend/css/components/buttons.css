@@ -1,0 +1,163 @@
+/* ═══════════════════════════════════════════════════════════════
+   components/buttons.css — Tactile Key Buttons & Modal Buttons
+   Contract:
+   - Base class: .key (default raised light/neutral key)
+   - Sizes: .key.sm, .key.icon
+   - Variants: .key.lav, .key.primary (.btn-primary alias),
+               .key.danger (.btn-danger / .btn-remove),
+               .key.success, .key.warning
+   - States: :hover, :focus-visible (global), :active, :disabled, [aria-current="page"]
+   ═══════════════════════════════════════════════════════════════ */
+
+.key,
+.btn-primary,
+.btn-danger,
+.btn-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  font: 700 16px/1 "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  padding: 14px 26px 15px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--key-border);
+  cursor: pointer;
+  color: var(--key-ink);
+  text-shadow: var(--key-text-shadow);
+  background: linear-gradient(180deg, var(--key-top) 0%, var(--key-mid) 48%, var(--key-bot) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--key-highlight),
+    inset 0 -3px 0 rgba(98, 41, 138, 0.18),
+    0 5px 0 var(--key-edge),
+    0 10px 14px var(--shadow-tint);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) ease,
+    border-color var(--dur-ui) ease;
+}
+
+.key.lav,
+.key.primary,
+.btn-primary {
+  background: linear-gradient(180deg, var(--key-primary-top) 0%, var(--key-primary-mid) 50%, var(--key-primary-bot) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -3px 0 rgba(42, 18, 69, 0.2),
+    0 5px 0 var(--key-primary-edge),
+    0 10px 14px var(--shadow-tint);
+}
+
+.key.danger,
+.btn-danger {
+  color: var(--key-danger-ink);
+  text-shadow: none;
+  background: linear-gradient(180deg, var(--key-danger-top) 0%, var(--key-danger-mid) 48%, var(--key-danger-bot) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 rgba(125, 18, 57, 0.2),
+    0 5px 0 var(--key-danger-edge),
+    0 10px 14px var(--shadow-tint);
+}
+
+.btn-remove {
+  color: #9d1745;
+}
+
+.key.success {
+  color: var(--status-success-ink);
+  text-shadow: none;
+  background: linear-gradient(180deg, var(--status-success-top) 0%, var(--status-success-mid) 50%, var(--status-success-bottom) 100%);
+  box-shadow: var(--shadow-admin-success-key), 0 8px 14px var(--shadow-tint);
+}
+
+.key.warning {
+  color: var(--status-warning-ink);
+  text-shadow: none;
+  background: linear-gradient(180deg, var(--status-warning-top) 0%, var(--status-warning-mid) 50%, var(--status-warning-bottom) 100%);
+  box-shadow: var(--shadow-admin-warning-key), 0 8px 14px var(--shadow-tint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .key:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled),
+  .btn-danger:hover:not(:disabled),
+  .btn-remove:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.key:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-danger:active:not(:disabled),
+.btn-remove:active:not(:disabled) {
+  transform: translateY(3px) scale(0.985);
+  box-shadow: inset 0 2px 5px rgba(42, 18, 69, 0.35), 0 1px 0 var(--key-edge), 0 2px 4px var(--shadow-tint);
+}
+
+.key.lav:active:not(:disabled),
+.key.primary:active:not(:disabled),
+.btn-primary:active:not(:disabled) {
+  box-shadow: inset 0 2px 5px rgba(42, 18, 69, 0.35), 0 1px 0 var(--key-primary-edge), 0 2px 4px var(--shadow-tint);
+}
+
+.key.danger:active:not(:disabled),
+.btn-danger:active:not(:disabled) {
+  box-shadow: inset 0 2px 5px rgba(42, 18, 69, 0.35), 0 1px 0 var(--key-danger-edge), 0 2px 4px var(--shadow-tint);
+}
+
+.key:disabled,
+.btn-primary:disabled,
+.btn-danger:disabled,
+.btn-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgba(42, 18, 69, 0.25), 0 2px 0 var(--key-edge);
+}
+
+.key.sm,
+.btn-primary.sm,
+.btn-danger.sm {
+  padding: 11px 18px 12px;
+  font-size: 14px;
+  border-radius: var(--radius-control);
+}
+
+.key.icon {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+
+.key svg,
+.key.icon svg,
+.btn-primary svg,
+.btn-danger svg,
+.btn-remove svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.key.icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.key[aria-current="page"] {
+  cursor: default;
+  transform: translateY(4px);
+  background: linear-gradient(180deg, var(--key-primary-top) 0%, var(--key-primary-mid) 50%, var(--key-primary-bot) 100%);
+  box-shadow: inset 0 2px 5px rgba(42, 18, 69, 0.35), 0 1px 0 var(--key-primary-edge), 0 2px 4px var(--shadow-tint);
+}
+
+.key[aria-current="page"]:hover:not(:disabled) {
+  transform: translateY(4px);
+}

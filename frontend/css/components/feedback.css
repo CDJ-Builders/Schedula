@@ -1,0 +1,68 @@
+/* ═══════════════════════════════════════════════════════════════
+   components/feedback.css — Skeletons, Status Chips & Feedback
+   ═══════════════════════════════════════════════════════════════ */
+
+.schedule-skeleton {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.schedule-skeleton span {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  height: 38px;
+  border-radius: var(--radius-control);
+  background: var(--skeleton-base);
+}
+
+.schedule-skeleton span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, var(--skeleton-highlight) 42%, transparent 60%);
+  transform: translateX(-100%);
+  animation: scheduleSkeletonShimmer 1.15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.schedule-skeleton span:nth-child(2) { width: 86%; }
+.schedule-skeleton span:nth-child(3) { width: 72%; }
+
+@keyframes scheduleSkeletonShimmer {
+  to { transform: translateX(100%); }
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  border: 1px solid var(--line);
+  background: var(--surface-inset);
+  color: var(--ink);
+}
+
+.status-chip.is-success {
+  background: var(--status-success-top);
+  border-color: var(--status-success-edge);
+  color: var(--status-success-ink);
+}
+
+.status-chip.is-warning {
+  background: var(--status-warning-top);
+  border-color: var(--status-warning-edge);
+  color: var(--status-warning-ink);
+}
+
+.status-chip.is-danger {
+  background: var(--status-danger-top);
+  border-color: var(--status-danger-edge);
+  color: var(--status-danger-ink);
+}
