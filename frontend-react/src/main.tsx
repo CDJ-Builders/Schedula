@@ -1,6 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/background.css';
+import './styles/dark.css';
 import { App } from './app/App';
 
 const rootElement = document.getElementById('root');

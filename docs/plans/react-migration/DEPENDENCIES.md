@@ -12,6 +12,8 @@ All packages in `frontend-react/package.json` are pinned via `.npmrc` (`save-exa
 | `react-router-dom` | Client-side routing & `/admin` basename router | MIT | None |
 | `@tanstack/react-query` | Server-state caching & invalidation | MIT | None |
 | `zod` | Runtime API response schema validation & TS inference | MIT | None |
+| `@radix-ui/react-dialog` | Accessible Modal/Dialog primitive (focus trap, Escape, ARIA) | MIT | None |
+| `@radix-ui/react-select` | Accessible Dropdown/Select primitive (keyboard nav, listbox) | MIT | None |
 
 ## Dev & Test Dependencies
 | Package | Purpose | License |
