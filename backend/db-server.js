@@ -70,8 +70,9 @@ const configuredCorsOrigins = (process.env.CORS_ORIGINS || '').split(',').map(or
 const corsOrigin = configuredCorsOrigins.length ? configuredCorsOrigins : (env.isProd ? false : '*');
 const corsOptions = {
   origin: corsOrigin,
+  credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token'],
 };
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
