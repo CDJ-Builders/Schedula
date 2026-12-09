@@ -14,6 +14,9 @@ All packages in `frontend-react/package.json` are pinned via `.npmrc` (`save-exa
 | `zod` | Runtime API response schema validation & TS inference | MIT | None |
 | `@radix-ui/react-dialog` | Accessible Modal/Dialog primitive (focus trap, Escape, ARIA) | MIT | None |
 | `@radix-ui/react-select` | Accessible Dropdown/Select primitive (keyboard nav, listbox) | MIT | None |
+| `exceljs` (`4.4.0`) | Excel `.xlsx` import/export (dynamic `import()` only) | MIT | None |
+| `html2canvas` (`1.4.1`) | Plotter PNG export (dynamic `import()` only) | MIT | None |
+| `wink-nlp` (`2.4.0`), `wink-eng-lite-web-model` (`1.8.1`) | Quick Add NLP POS/stopword fallback (dynamic `import()` only) | MIT | None |
 
 ## Dev & Test Dependencies
 | Package | Purpose | License |
