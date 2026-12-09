@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════════════
+   tokens.css — Schedula Shared Design Tokens (Light & Dark)
+   Contract:
+   - Colors, spacing, radius, typography, z-index, motion, and semantic status.
+   - Components read these tokens so Dark theme is primarily a token swap.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light;
+
+  /* ─── Core Palette (Light) ─────────────────────────────────── */
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-inset: #f8f6fa;
+  --ink: #2a1245;
+  --muted-ink: #655b70;
+  --line: rgba(42, 18, 69, 0.18);
+  --accent: #62298a;
+  --accent-strong: #4a1d6d;
+  --focus-ring: #62298a;
+  --particle: rgba(124, 58, 237, 0.55);
+  --shadow-tint: rgba(42, 18, 69, 0.22);
+  --overlay: rgba(42, 18, 69, 0.62);
+  --glass: rgba(255, 255, 255, 0.78);
+
+  /* ─── Legacy & Shared Aliases (resolved to canonical palette) ─ */
+  --bg: var(--page);
+  --fg: var(--ink);
+  --text: var(--ink);
+  --muted: var(--muted-ink);
+  --border: var(--line);
+  --panel: var(--surface);
+  --panel-glass: rgba(255, 255, 255, 0.88);
+  --panel-border-glass: rgba(42, 18, 69, 0.14);
+  --panel-shadow-glass: 0 8px 32px 0 rgba(42, 18, 69, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --input-bg: var(--surface);
+  --surface-white: var(--surface);
+  --lav: #b596c8;
+  --plum: #2a1245;
+  --purple: #62298a;
+  --purple-dark: #4a1d6d;
+  --lav-light: #e6d6f1;
+  --accent2: #a27cb7;
+  --flag: #c2255c;
+
+  /* ─── Skeuomorphic Key Tokens ──────────────────────────────── */
+  --key-face: #f2e8fa;
+  --key-edge: #62298a;
+  --key-top: #ffffff;
+  --key-mid: #f2e8fa;
+  --key-bot: #e0cfee;
+  --key-border: rgba(42, 18, 69, 0.6);
+  --key-ink: var(--plum);
+  --key-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  --key-highlight: rgba(255, 255, 255, 0.95);
+  --key-primary-top: #d9c2ec;
+  --key-primary-mid: #bb99d2;
+  --key-primary-bot: #a27cb7;
+  --key-primary-edge: #4a1d6d;
+  --key-danger-top: #f4a3bf;
+  --key-danger-mid: #ef91a9;
+  --key-danger-bot: #e97796;
+  --key-danger-edge: #7d1239;
+  --key-danger-ink: #4b1027;
+
+  /* ─── Skeleton Shimmer ─────────────────────────────────────── */
+  --skeleton-base: #e8dff0;
+  --skeleton-highlight: #f7f3fa;
+
+  /* ─── Semantic Status (Admin + Shared) ─────────────────────── */
+  --admin-success-top: #e2f7e9;
+  --admin-success-mid: #b6e5c6;
+  --admin-success-bottom: #8bd2a4;
+  --admin-success-edge: #28613b;
+  --admin-success-ink: #164d2c;
+  --admin-warning-top: #fff1cc;
+  --admin-warning-mid: #f5cd70;
+  --admin-warning-bottom: #e6ad35;
+  --admin-warning-edge: #8f6717;
+  --admin-warning-ink: #4b3500;
+  --admin-danger-top: #ffe5e5;
+  --admin-danger-mid: #f6bcbc;
+  --admin-danger-bottom: #ec999d;
+  --admin-danger-edge: #8c3340;
+  --admin-danger-ink: #751f2c;
+
+  --status-success-top: var(--admin-success-top);
+  --status-success-mid: var(--admin-success-mid);
+  --status-success-bottom: var(--admin-success-bottom);
+  --status-success-edge: var(--admin-success-edge);
+  --status-success-ink: var(--admin-success-ink);
+  --status-warning-top: var(--admin-warning-top);
+  --status-warning-mid: var(--admin-warning-mid);
+  --status-warning-bottom: var(--admin-warning-bottom);
+  --status-warning-edge: var(--admin-warning-edge);
+  --status-warning-ink: var(--admin-warning-ink);
+  --status-danger-top: var(--admin-danger-top);
+  --status-danger-mid: var(--admin-danger-mid);
+  --status-danger-bottom: var(--admin-danger-bottom);
+  --status-danger-edge: var(--admin-danger-edge);
+  --status-danger-ink: var(--admin-danger-ink);
+
+  --shadow-admin-pressed: inset 0 2px 5px rgba(42, 18, 69, 0.25), 0 0 0 transparent;
+  --shadow-admin-success-key: inset 0 1px 0 #fff, 0 4px 0 var(--admin-success-edge);
+  --shadow-admin-danger-key: inset 0 1px 0 #fff, 0 4px 0 var(--admin-danger-edge);
+  --shadow-admin-warning-key: inset 0 1px 0 #fff, 0 4px 0 var(--admin-warning-edge);
+
+  /* ─── Spacing Scale ────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ─── Canonical Radii ──────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-inline: 8px;
+  --radius-control: 12px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-container: 16px;
+  --radius-dialog: 18px;
+  --radius-pill: 999px;
+  --radius-admin-chip: 12px;
+  --radius-admin-pill: 999px;
+
+  /* ─── Control Sizing & Typography ──────────────────────────── */
+  --control-h: 44px;
+  --control-h-sm: 36px;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --row: 56px;
+
+  /* ─── Popup / Dialog Tokens ────────────────────────────────── */
+  --popup-bg: var(--surface);
+  --popup-bg-light: var(--surface);
+  --popup-text: var(--ink);
+  --popup-text-light: var(--ink);
+  --popup-muted: var(--muted-ink);
+  --popup-muted-light: var(--muted-ink);
+  --popup-border: var(--line);
+  --popup-border-light: var(--line);
+  --popup-purple: #8b5cf6;
+  --popup-purple-dark: #62298a;
+  --popup-shadow: 0 24px 64px rgba(20, 8, 36, 0.48);
+  --popup-radius: var(--radius-dialog);
+
+  /* ─── Auth Tokens ──────────────────────────────────────────── */
+  --auth-card: rgba(255, 255, 255, 0.82);
+  --auth-card-edge: rgba(42, 18, 69, 0.14);
+  --auth-input: #ffffff;
+  --auth-input-edge: rgba(42, 18, 69, 0.18);
+  --auth-heading: #2a1245;
+  --auth-muted: #5b4778;
+  --auth-plum: #2a1245;
+  --auth-accent: #8b5cf6;
+
+  /* ─── App Chrome ───────────────────────────────────────────── */
+  --app-chrome-max: 1200px;
+  --app-chrome-gutter: 24px;
+  --app-chrome-width: min(var(--app-chrome-max), calc(100% - 2 * var(--app-chrome-gutter)));
+
+  /* ─── Motion & Z-Index ─────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1.08);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 130ms;
+  --dur-ui: 170ms;
+  --dur-surface: 240ms;
+  --transition-fast: 150ms var(--ease-out);
+  --transition-normal: 220ms var(--ease-out);
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-dropdown: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+
+  scroll-behavior: smooth;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #151719;
+  --surface: #1e2023;
+  --surface-raised: #282b2f;
+  --surface-inset: #191b1e;
+  --ink: #eceef0;
+  --muted-ink: #a9adb3;
+  --line: #3d4147;
+  --accent: #b6acbf;
+  --accent-strong: #cbc3d2;
+  --focus-ring: #c0b7c8;
+  --particle: rgba(190, 190, 198, 0.3);
+  --shadow-tint: rgba(0, 0, 0, 0.48);
+  --overlay: rgba(5, 6, 8, 0.78);
+  --glass: rgba(30, 32, 35, 0.92);
+
+  --bg: var(--page);
+  --fg: var(--ink);
+  --text: var(--ink);
+  --muted: var(--muted-ink);
+  --border: var(--line);
+  --panel: var(--surface);
+  --panel-glass: var(--surface);
+  --panel-border-glass: var(--line);
+  --input-bg: var(--surface-inset);
+  --surface-white: var(--surface);
+
+  --key-face: #34363a;
+  --key-edge: #5b5e64;
+  --key-top: #323539;
+  --key-mid: #2c2f33;
+  --key-bot: #26292d;
+  --key-border: #4b4f56;
+  --key-ink: var(--ink);
+  --key-text-shadow: none;
+  --key-highlight: rgba(255, 255, 255, 0.08);
+  --key-primary-top: #43464c;
+  --key-primary-mid: #3a3d42;
+  --key-primary-bot: #313439;
+  --key-primary-edge: #1c1e21;
+  --key-danger-top: #8f3950;
+  --key-danger-mid: #7d2f44;
+  --key-danger-bot: #6c273a;
+  --key-danger-edge: #3d121e;
+  --key-danger-ink: #ffeef2;
+
+  --skeleton-base: #292c30;
+  --skeleton-highlight: #383c41;
+
+  --auth-card: var(--surface);
+  --auth-card-edge: var(--line);
+  --auth-input: var(--surface-inset);
+  --auth-input-edge: var(--line);
+  --auth-heading: var(--ink);
+  --auth-muted: var(--muted-ink);
+  --auth-plum: var(--ink);
+  --auth-accent: var(--accent);
+}

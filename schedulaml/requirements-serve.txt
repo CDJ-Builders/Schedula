@@ -1,0 +1,9 @@
+# Runtime serving dependencies for SchedulaML (matched to artifact 1.1.0 training versions)
+numpy==2.4.6
+scikit-learn==1.6.1
+lightgbm==4.6.0
+joblib==1.6.0
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic==2.11.3
+starlette==0.46.2

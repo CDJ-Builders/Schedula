@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════════════
+   components/surfaces.css — Raised Cards, Wells & Grid Lanes
+   Contract:
+   - .card: raised panel with --surface-raised, --radius-card (16px)
+   - .well: recessed lavender/neutral container (--radius-dialog)
+   - .lane: translucent schedule grid lane inside .well
+   ═══════════════════════════════════════════════════════════════ */
+
+.card {
+  padding: var(--space-6) var(--space-8) var(--space-8);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  border: 2px solid var(--surface-raised);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 var(--key-highlight),
+    inset 0 -3px 0 rgba(98, 41, 138, 0.14),
+    0 0 0 1px var(--line),
+    0 6px 0 var(--key-edge),
+    0 14px 20px var(--shadow-tint);
+}
+
+.card h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.card .subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted-ink);
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.well {
+  background: var(--lav);
+  border: 1px solid var(--surface-raised);
+  border-radius: var(--radius-dialog);
+}
+
+.lane {
+  position: relative;
+  border-radius: inherit;
+  padding: 18px 22px;
+  background-color: rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 3px 7px rgba(42, 18, 69, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  background-image:
+    repeating-linear-gradient(to bottom, rgba(98, 41, 138, 0.22) 0 1px, transparent 1px var(--row)),
+    repeating-linear-gradient(to bottom, rgba(98, 41, 138, 0.08) 0 1px, transparent 1px calc(var(--row) / 2));
+}
+
+.tip-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tip-box b {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.tip-box p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted-ink);
+}

@@ -169,7 +169,7 @@ h1 span {
   width: 42px;
   height: 42px;
   min-width: 42px;
-  padding: 0 16px;
+  padding: 0;
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--auth-card-edge);
@@ -187,6 +187,7 @@ h1 span {
 .auth-page .app-shell-header .auth-back-btn {
   width: auto;
   min-width: 84px;
+  padding: 0 16px;
 }
 
 .auth-page .app-shell-header .theme-toggle:active,
@@ -559,7 +560,6 @@ h1 span {
   font: 700 16px/1 "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0;
   text-transform: none;
-  outline: none;
   transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 

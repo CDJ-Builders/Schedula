@@ -10,7 +10,7 @@
     if (!document.querySelector('link[data-schedula-popup]')) {
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = assetBase + 'frontend/css/popup.css';
+      stylesheet.href = assetBase + 'frontend/css/components/dialogs.css';
       stylesheet.dataset.schedulaPopup = '';
       document.head.appendChild(stylesheet);
     }

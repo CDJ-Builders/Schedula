@@ -64,56 +64,7 @@ body.pf .page-content {
   body.pf > .page { padding: 12px 18px 24px; }
 }
 
-/* ─── Skeuomorphic Keys & Buttons ────────────────────────────── */
-body.pf :is(.btn-primary, .btn-danger) {
-  --kt: #d9c2ec;
-  --km: #bb99d2;
-  --kb: #a27cb7;
-  --ks: #4a1d6d;
-  --kd: 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: inherit;
-  font-weight: 700;
-  color: #2a1245;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
-  background: linear-gradient(180deg, var(--kt), var(--km) 48%, var(--kb));
-  border: 1px solid rgba(42, 18, 69, .6);
-  border-radius: var(--radius-button);
-  cursor: pointer;
-  transform: none;
-  transition: transform .08s, box-shadow .08s;
-  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(98, 41, 138, .18), 0 var(--kd) 0 var(--ks), 0 calc(var(--kd) + 5px) 14px rgba(42, 18, 69, .34);
-  padding: 14px 26px 15px;
-  font-size: 1rem;
-}
-
-body.pf .btn-danger {
-  --kt: #f4a3bf;
-  --km: #ef91a9;
-  --kb: #e97796;
-  --ks: #7d1239;
-  color: #4b1027;
-  text-shadow: none;
-}
-
-body.pf :is(.btn-primary, .btn-danger):hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-body.pf :is(.btn-primary, .btn-danger):active:not(:disabled) {
-  transform: translateY(calc(var(--kd) - 1px));
-  box-shadow: inset 0 2px 5px rgba(42, 18, 69, .35), 0 1px 0 var(--ks), 0 2px 4px rgba(42, 18, 69, .3);
-}
-
-body.pf :is(.btn-primary, .btn-danger):disabled {
-  opacity: .55;
-  cursor: not-allowed;
-  transform: translateY(3px);
-  box-shadow: inset 0 2px 4px rgba(42, 18, 69, .25), 0 2px 0 rgba(98, 41, 138, .7);
-}
+/* .btn-primary and .btn-danger base styles now live in components/buttons.css. */
 
 /* ─── Page Title Section ─────────────────────────────────────── */
 body.pf .page-title-header {

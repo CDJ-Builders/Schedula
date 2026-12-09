@@ -1,43 +1,5 @@
-/* Public Schedula dark theme. Loaded after page styles; admin is intentionally excluded. */
-:root {
-  --page: #f8fafc;
-  --surface: #fff;
-  --surface-raised: #fff;
-  --surface-inset: #f8f6fa;
-  --ink: #2a1245;
-  --muted-ink: #655b70;
-  --line: rgba(42,18,69,.18);
-  --accent: #62298a;
-  --accent-strong: #4a1d6d;
-  --focus-ring: #62298a;
-  --key-face: #f2e8fa;
-  --key-edge: #62298a;
-  --particle: rgba(124,58,237,.55);
-  --shadow-tint: rgba(42,18,69,.22);
-  --overlay: rgba(42,18,69,.62);
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #151719;
-  --surface: #1e2023;
-  --surface-raised: #282b2f;
-  --surface-inset: #191b1e;
-  --ink: #eceef0;
-  --muted-ink: #a9adb3;
-  --line: #3d4147;
-  --accent: #b6acbf;
-  --accent-strong: #cbc3d2;
-  --focus-ring: #c0b7c8;
-  --key-face: #34363a;
-  --key-edge: #5b5e64;
-  --particle: rgba(190, 190, 198, .3);
-  --shadow-tint: rgba(0, 0, 0, .48);
-  --skeleton-base: #292c30;
-  --skeleton-highlight: #383c41;
-  --glass: rgba(30, 32, 35, 0.92);
-  --overlay: rgba(5, 6, 8, .78);
-}
+/* Public Schedula dark theme. Loaded after page styles; admin is intentionally excluded.
+   Core tokens live in tokens.css (:root[data-theme="dark"]). */
 
 :root[data-theme="dark"] body,
 :root[data-theme="dark"] body.schedula-background,
@@ -359,11 +321,16 @@
 }
 
 :root[data-theme="dark"] body :is(.key,.btn-primary,.button.primary,.auth-back-btn,.hero-cta-primary,.hero-cta-secondary,.custom-modal-btn,.team-dialog-actions button,.team-proposal-actions button) {
-  color: var(--ink) !important;
   background: linear-gradient(180deg, #3b3e43 0%, #303337 52%, #27292d 100%) !important;
   border-color: #656970 !important;
   text-shadow: none !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -3px 0 rgba(0,0,0,.22), 0 4px 0 var(--key-edge), 0 8px 14px var(--shadow-tint) !important;
+}
+:root[data-theme="dark"] body :is(.key,.btn-primary,.button.primary,.auth-back-btn,.hero-cta-primary,.hero-cta-secondary,.team-dialog-actions button,.team-proposal-actions button) {
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] body .custom-modal-btn {
+  color: #fff;
 }
 :root[data-theme="dark"] body.auth-page .signup-btn:disabled {
   color: #a5a1aa !important;
@@ -784,7 +751,6 @@
   color: var(--ink) !important;
   background: var(--surface-raised) !important;
   border: 0 !important;
-  outline: 0 !important;
   box-shadow: 0 3px 10px var(--shadow-tint) !important;
 }
 :root[data-theme="dark"] body .plotter-workspace .event-block {
@@ -900,7 +866,6 @@
   background-image: none !important;
   border: 0 !important;
   box-shadow: none !important;
-  outline: 0;
 }
 :root[data-theme="dark"] body :is(.card-title,.card-header,.card-body,.card-footer,.panel-title,.panel-header,.panel-body,.panel-footer) {
   background: transparent !important;

@@ -1,18 +1,17 @@
-import joblib
-import pandas as pd
-import numpy as np
-import features
+from joblib import load as joblib_load
+from pandas import DataFrame
+from features import build_candidates, build_features
 
 # Load models
-l1_models = joblib.load("l1_models.joblib")
-l2_model = joblib.load("l2_models.joblib")
+l1_models = joblib_load("l1_models.joblib")
+l2_model = joblib_load("l2_models.joblib")
 
 def predict_layered(response_dict, meeting_dict, top_k=5):
     # 1. Extract candidates & compute features
-    cands = features.build_candidates(response_dict, meeting_dict)
+    cands = build_candidates(response_dict, meeting_dict)
     if cands.empty:
         return []
-    feats = features.build_features(cands, response_dict, meeting_dict)
+    feats = build_features(cands, response_dict, meeting_dict)
     
     # 2. Predict base L1 scores
     l1_preds = {}
@@ -24,7 +23,7 @@ def predict_layered(response_dict, meeting_dict, top_k=5):
             l1_preds[m_name] = model.predict_proba(feats)[:, 1]
             
     # 3. Form L2 features
-    meta_df = pd.DataFrame(l1_preds)
+    meta_df = DataFrame(l1_preds)
     pruned_meta = ['gb', 'lgb', 'rf']
     for m in pruned_meta:
         meta_df[f"{m}_z"] = (meta_df[m] - meta_df[m].mean()) / (meta_df[m].std() + 1e-9)
