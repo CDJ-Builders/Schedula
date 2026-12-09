@@ -5,6 +5,23 @@
 
 Read this whole file before touching anything. Execute phases **in order**. Do not start a phase until the previous phase's **Gate** is fully green.
 
+> **⚠️ MANDATORY AGENT HANDOFF & PROGRESS LOGGING PROTOCOL (`tools/PROGRESS.md`)**
+>
+> You **MUST** use the untracked file `tools/PROGRESS.md` as your persistent state log across the entire migration so another AI agent can seamlessly resume work if your session runs out of credits or context.
+>
+> 1. **On Session Start (Before Any Code Changes):**
+>    - Check if `tools/PROGRESS.md` exists.
+>    - **If starting a fresh migration run (Phase 1, Step 1):** Clear out any existing contents of `tools/PROGRESS.md` first (overwrite it with a clean slate), or create `tools/PROGRESS.md` (creating `tools/` if needed). Verify `tools/PROGRESS.md` is ignored by Git (via `.gitignore` or `.git/info/exclude`) so it remains untracked.
+>    - **If resuming an interrupted migration run:** Read `tools/PROGRESS.md` completely first to determine the current phase, completed tasks, modified files, architecture choices, and active blockers—do **not** redo completed work.
+> 2. **After Every Subtask / File Group:**
+>    - Update `tools/PROGRESS.md` immediately upon completing each meaningful subtask or before ending your turn.
+> 3. **Required Log Structure in `tools/PROGRESS.md`:**
+>    - **Current Status & Active Phase:** Exact phase/step currently in progress.
+>    - **Architecture Decisions Locked In:** Selected rendering, `/admin` bundling, UI primitive, and cutover strategy.
+>    - **Completed Tasks:** Checklist (`[x]`) with created/edited file paths and verification notes (build/lint/test status).
+>    - **Remaining Tasks:** Ordered checklist (`[ ]`) of upcoming subtasks.
+>    - **Known Issues / Blockers / Next Action:** Exact file, line, or command the next agent should execute immediately upon handoff.
+
 ---
 
 ## 0. Decisions already made (do not re-litigate)
