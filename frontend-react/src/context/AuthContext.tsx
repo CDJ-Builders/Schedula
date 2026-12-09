@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { authApi } from '../api/auth.api';
 import {
+  readCsrfToken,
   refreshAccessToken,
   setAccessToken,
   setUnauthorizedHandler,
@@ -82,6 +83,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const controller = new AbortController();
     const isAborted = () => controller.signal.aborted;
     void (async () => {
+      if (!readCsrfToken()) {
+        setStatus('anonymous');
+        setUser(null);
+        return;
+      }
       const token = await refreshAccessToken();
       if (isAborted()) return;
       if (!token) {

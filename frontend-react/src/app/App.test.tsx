@@ -10,6 +10,15 @@ describe('App', () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { name: /schedula/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /build your daily blocks/i })).toBeInTheDocument();
+  });
+
+  it('renders 404 page on unknown route', async () => {
+    render(
+      <MemoryRouter initialEntries={['/does-not-exist']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('heading', { name: /404/i })).toBeInTheDocument();
   });
 });

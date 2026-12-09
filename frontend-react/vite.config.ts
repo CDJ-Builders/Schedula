@@ -22,6 +22,25 @@ function adminHistoryFallback(): Plugin {
         next();
       });
     },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = req.url || '';
+        const pathname = url.split('?')[0] || '';
+        if (pathname.startsWith('/api')) {
+          next();
+          return;
+        }
+        if (
+          pathname === '/admin' ||
+          (pathname.startsWith('/admin/') && !path.posix.extname(pathname))
+        ) {
+          req.url = '/admin/index.html';
+        } else if (pathname !== '/' && !path.posix.extname(pathname)) {
+          req.url = '/app.html';
+        }
+        next();
+      });
+    },
   };
 }
 

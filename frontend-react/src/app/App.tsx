@@ -1,9 +1,23 @@
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { ThemeProvider } from '../context/ThemeContext';
+import { PublicOnlyRoute } from '../features/auth/RouteGuards';
 import { LandingPage } from '../features/landing/LandingPage';
-import { useDocumentTitle } from './useDocumentTitle';
+import { ErrorBoundary } from './ErrorBoundary';
+import { NotFoundPage } from './NotFoundPage';
+import { AppProviders } from './providers';
 
+const LoginPage = lazy(async () => {
+  const mod = await import('../features/auth/LoginPage');
+  return { default: mod.LoginPage };
+});
+const SignupPage = lazy(async () => {
+  const mod = await import('../features/auth/SignupPage');
+  return { default: mod.SignupPage };
+});
+const ForgotPasswordPage = lazy(async () => {
+  const mod = await import('../features/auth/ForgotPasswordPage');
+  return { default: mod.ForgotPasswordPage };
+});
 const UiKitPage = import.meta.env.DEV
   ? lazy(async () => {
       const mod = await import('../features/dev/UiKitPage');
@@ -11,32 +25,42 @@ const UiKitPage = import.meta.env.DEV
     })
   : null;
 
-function NotFoundPage() {
-  useDocumentTitle('404 — Schedula', true);
-  return (
-    <main>
-      <h1>Page Not Found</h1>
-    </main>
-  );
-}
-
 export function App() {
   return (
-    <ThemeProvider>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        {UiKitPage ? (
-          <Route
-            path="/dev/ui-kit"
-            element={
-              <Suspense fallback={<p>Loading...</p>}>
-                <UiKitPage />
-              </Suspense>
-            }
-          />
-        ) : null}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </ThemeProvider>
+    <ErrorBoundary>
+      <AppProviders>
+        <Suspense fallback={<div role="status">Loading...</div>}>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route
+              path="/login"
+              element={
+                <PublicOnlyRoute>
+                  <LoginPage />
+                </PublicOnlyRoute>
+              }
+            />
+            <Route
+              path="/signup"
+              element={
+                <PublicOnlyRoute>
+                  <SignupPage />
+                </PublicOnlyRoute>
+              }
+            />
+            <Route
+              path="/forgot-password"
+              element={
+                <PublicOnlyRoute>
+                  <ForgotPasswordPage />
+                </PublicOnlyRoute>
+              }
+            />
+            {UiKitPage ? <Route path="/dev/ui-kit" element={<UiKitPage />} /> : null}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </AppProviders>
+    </ErrorBoundary>
   );
 }

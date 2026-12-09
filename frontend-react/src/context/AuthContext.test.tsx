@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { apiFetch, setAccessToken } from '../api/client';
 import { validateNextPath } from '../features/auth/validateNext';
@@ -32,7 +32,11 @@ beforeAll(() => {
 afterEach(() => {
   refreshCalls = 0;
   setAccessToken(null);
+  document.cookie = 'schedula_csrf=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
   server.resetHandlers();
+});
+beforeEach(() => {
+  document.cookie = 'schedula_csrf=test-csrf; path=/';
 });
 afterAll(() => {
   server.close();
