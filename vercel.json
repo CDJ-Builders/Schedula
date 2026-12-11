@@ -1,75 +1,73 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "frontend/dist",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/pages/login.html", "destination": "/login", "permanent": true },
+    { "source": "/pages/signup.html", "destination": "/signup", "permanent": true },
+    { "source": "/pages/forgot-password.html", "destination": "/forgot-password", "permanent": true },
+    { "source": "/pages/home.html", "destination": "/home", "permanent": true },
+    { "source": "/pages/setup.html", "destination": "/setup", "permanent": true },
+    { "source": "/pages/builder.html", "destination": "/builder", "permanent": true },
+    { "source": "/pages/plotter.html", "destination": "/plotter", "permanent": true },
+    { "source": "/pages/teams.html", "destination": "/teams", "permanent": true },
+    { "source": "/pages/teams-settings.html", "destination": "/teams/settings", "permanent": true },
+    { "source": "/pages/profile.html", "destination": "/profile", "permanent": true },
+    { "source": "/admin/index.html", "destination": "/admin/", "permanent": true },
+    { "source": "/admin", "destination": "/admin/", "permanent": false }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "https://schedula-api-q0vu.onrender.com/api/:path*"
     },
     {
-      "source": "/schedula/:path*",
-      "destination": "/:path*"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/admin",
-      "destination": "/admin/",
-      "permanent": false
+      "source": "/admin/:path*",
+      "destination": "/admin/index.html"
     },
     {
-      "source": "/",
-      "destination": "/schedula/index.html",
-      "permanent": false
-    },
-    {
-      "source": "/schedula",
-      "destination": "/schedula/index.html",
-      "permanent": false
+      "source": "/((?!api/|admin/|assets/|fonts/|favicon\\.png|Schedula\\.png|robots\\.txt|sitemap\\.xml|theme-init\\.js|app\\.html|index\\.html).*)",
+      "destination": "/app.html"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/assets/(.*)",
       "headers": [
         {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(index\\.html|app\\.html|admin/index\\.html|theme-init\\.js)",
+      "headers": [
         {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), display-capture=()"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     },
     {
       "source": "/admin/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'"
-        }
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Frame-Options", "value": "DENY" }
       ]
     }
-  ],
-  "outputDirectory": "dist"
+  ]
 }

@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { QuickAddParser, runtime, parse, FIXED_NOW } = require('./helpers/quickAddParser');
-const QuickAddExamples = require('../../frontend/scripts/quickAddExamples');
+const QuickAddExamples = require('../../frontend-legacy/scripts/quickAddExamples');
 
 function valueFor(result, key) {
   if (key === 'weekdays') {

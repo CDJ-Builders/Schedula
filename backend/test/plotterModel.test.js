@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const Model = require('../../frontend/scripts/plotterModel');
+const Model = require('../../frontend-legacy/scripts/plotterModel');
 const { normalizeConfiguration } = require('../services/scheduleService');
 
 test('timeline keeps the 7 AM start unless a class begins earlier', () => {

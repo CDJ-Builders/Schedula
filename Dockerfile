@@ -1,5 +1,11 @@
-# Schedula API (Express). Build context: repository root.
-#   docker build -t schedula-api .
+# Schedula API (Express) + React Frontend multi-stage build.
+FROM node:26-alpine AS frontend-build
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend ./
+RUN npm run build
+
 FROM node:26-alpine AS deps
 WORKDIR /app/backend
 COPY backend/package.json backend/package-lock.json ./
@@ -9,15 +15,9 @@ FROM node:26-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 
-# db-server.js serves ../frontend, ../pages, ../admin, ../assets and ../index.html,
-# so these folders must keep their relative layout.
 COPY --from=deps /app/backend/node_modules backend/node_modules
 COPY backend backend
-COPY frontend frontend
-COPY pages pages
-COPY admin admin
-COPY assets assets
-COPY index.html favicon.png ./
+COPY --from=frontend-build /app/frontend/dist frontend/dist
 
 USER node
 EXPOSE 3000

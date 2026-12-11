@@ -2,7 +2,7 @@
 
 const winkNLP = require('wink-nlp');
 const model = require('wink-eng-lite-web-model');
-const QuickAddParser = require('../../../frontend/scripts/quickAddParser');
+const QuickAddParser = require('../../../frontend-legacy/scripts/quickAddParser');
 
 const nlp = winkNLP(model, ['pos']);
 const runtime = { nlp, model };

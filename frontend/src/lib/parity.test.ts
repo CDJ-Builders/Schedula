@@ -5,11 +5,11 @@ import { QUICK_ADD_EXAMPLES } from './quickAddExamples';
 import { parseQuickAddSync } from './quickAddParser';
 
 const require = createRequire(import.meta.url);
-const legacyPlotterModel = require('../../../frontend/scripts/plotterModel.js') as {
+const legacyPlotterModel = require('../../../frontend-legacy/scripts/plotterModel.js') as {
   getTimelineStartMinutes: (blocks: unknown[], events?: unknown[]) => number;
   resolveBlockStyle: (block: unknown, defaults: unknown) => Record<string, unknown>;
 };
-const legacyQuickAdd = require('../../../frontend/scripts/quickAddParser.js') as {
+const legacyQuickAdd = require('../../../frontend-legacy/scripts/quickAddParser.js') as {
   parseWithRuntime: (input: string, runtime: null, options: { now: Date }) => Record<string, unknown>;
 };
 
