@@ -77,7 +77,7 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: ['**/features/**', '**/app/**', '**/api/**', '**/context/**'],
+              group: ['**/features/**', '**/app/**', '../api/**', '**/src/api/**', '**/context/**'],
               message:
                 'Admin portal may only import from components/ui, lib, styles, and its own folder.',
             },
