@@ -88,7 +88,7 @@ export default tseslint.config(
   },
   {
     files: ['src/**/*.ts', 'src/**/*.tsx'],
-    ignores: ['src/**/*.test.*'],
+    ignores: ['src/**/*.test.*', 'src/test/**'],
     rules: {
       'no-restricted-globals': [
         'error',
